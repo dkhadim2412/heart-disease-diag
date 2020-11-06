@@ -1,0 +1,120 @@
+{% extends 'diagnostic/base.html' %}
+
+{% block content %}
+<!-- ======= Breadcrumbs Section ======= -->
+    <section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>
+          {% if doctor %}
+          Dr {{request.user.first_name}} {{request.user.last_name}}
+          {% else %}
+          M. {{request.user.first_name}} {{request.user.last_name}}
+          {% endif %}
+          </h2>
+          <ol>
+            <li><a href="#">Home</a></li>
+            <li>Patients</li>
+          </ol>
+        </div>
+
+      </div>
+</section><!-- End Breadcrumbs Section -->
+<div class="container">
+    <div class="row">
+        {% for patient in patients %}
+        <div class="col-md-4">
+            <div class="card">
+            <img src="{{patient.photo.url}}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{patient.user.first_name}} {{patient.user.last_name}}</h5>
+                <p class="card-text">{{patient.adresse}}</p>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">Age: {{patient.age}}</li>
+                <li class="list-group-item">Pression Artérielle: {{patient.trestbps}}</li>
+                <li class="list-group-item">Frequence Cardiaque Max: {{patient.thalach}}</li>
+            </ul>
+            <div class="card-body">
+               <!-- Button trigger modal -->
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#FeedBack{{patient.id}}">
+                Laisser un conseil
+                </button>
+
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#More{{patient.id}}">
+               Voir plus
+                </button>
+
+                <!-- Modal -->
+                <div class="modal fade" id="FeedBack{{patient.id}}" tabindex="-1" aria-labelledby="FeedBack{{patient.id}}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Un conseil</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="form-group">
+                            <input class="form-control" type="text" name="patient" value="{{patient.user.username}}">
+                            <label>Message</label>
+                            <textarea name="message" col="5" class="form-control">
+                            </textarea>
+                            </div>
+                            <input type="submit" class="btn btn-primary" value="Envoyer">
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="More{{patient.id}}" tabindex="-1" aria-labelledby="More{{patient.id}}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Mes données cliniques</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Age: {{patient.age}}</li>
+                        <li class="list-group-item">Sex: {{patient.sex}}</li>
+                        <li class="list-group-item">Douleur thoracique: {{patient.cp}}</li>
+                        <li class="list-group-item">Pression Art: {{patient.trestbps}}</li>
+                        <li class="list-group-item">Cholestérol: {{patient.chol}}</li>
+                        <li class="list-group-item">Glycémie: {{patient.fbs}}</li>
+                        <li class="list-group-item">Resultats ElectroCard: {{patient.restecg}}</li>
+                        <li class="list-group-item">Frequence Card Max: {{patient.thalach}}</li>
+                        <li class="list-group-item">Angor induit par l'exercice: {{patient.exang}}</li>
+                        <li class="list-group-item">Depression ST induite: {{patient.oldpeak}}</li>
+                        <li class="list-group-item">Nombre de vaisseaux: {{patient.ca}}</li>
+                        <li class="list-group-item">Thal: {{patient.thal}}</li>
+                        <li class="list-group-item">Malade: {{patient.target}}</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}
+
+

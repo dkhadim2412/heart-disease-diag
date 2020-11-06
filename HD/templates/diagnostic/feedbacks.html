@@ -1,0 +1,46 @@
+{% extends 'diagnostic/base.html' %}
+
+{% block content %}
+<!-- ======= Breadcrumbs Section ======= -->
+    <section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>
+          {% if doctor %}
+          Dr {{request.user.first_name}} {{request.user.last_name}}
+          {% else %}
+          M. {{request.user.first_name}} {{request.user.last_name}}
+          {% endif %}
+          </h2>
+          <ol>
+            <li><a href="#">Home</a></li>
+            <li>Feedbacks</li>
+          </ol>
+        </div>
+
+      </div>
+</section><!-- End Breadcrumbs Section -->
+
+<div class="container">
+    <div class="row">
+        {% for feedback in feedbacks %}
+            <div class="col-md-4">
+                <div class="card border-success mb-3">
+                <div class="card-header bg-transparent border-success">
+                <span>From Dr {{feedback.doctor.user.first_name}} {{feedback.doctor.user.last_name}}</span><span class="float-right"><img src="{{feedback.doctor.photo.url}}" class="rounded-circle" width="40" height="40"></span>
+                </div>
+                <div class="card-body text-success">
+                    <h5 class="card-title">Conseil</h5>
+                    <p class="card-text">
+                    {{feedback.content}}
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-success">
+                <span>To M. {{feedback.patient.user.first_name}} {{feedback.patient.user.last_name}}</span><span class="float-right"><img src="{{feedback.patient.photo.url}}" class="rounded-circle" width="40" height="40"></span>
+                </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

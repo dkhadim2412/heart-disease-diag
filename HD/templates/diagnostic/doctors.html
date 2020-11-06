@@ -1,0 +1,51 @@
+{% extends 'diagnostic/base.html' %}
+
+{% block content %}
+<!-- ======= Breadcrumbs Section ======= -->
+<section class="breadcrumbs">
+    <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>
+        {% if doctor %}
+        Dr {{request.user.first_name}} {{request.user.last_name}}
+        {% else %}
+        M. {{request.user.first_name}} {{request.user.last_name}}
+        {% endif %}
+        </h2>
+        <ol>
+        <li><a href="#">Home</a></li>
+        <li>Docteurs</li>
+        </ol>
+    </div>
+
+    </div>
+</section><!-- End Breadcrumbs Section -->
+
+<div class="container">
+    <div class="row">
+    {% for doctor in doctors %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+            <div class="row no-gutters">
+                <div class="col-md-4">
+                <img src="{{doctor.photo.url}}" class="card-img img-fluid" alt="...">
+                </div>
+                <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">Dr {{doctor.user.first_name}} {{doctor.user.last_name}}</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item">{{doctor.adresse}}</li>
+                        <li class="list-group-item">{{doctor.hopital}}</li>
+                        <li class="list-group-item">{{doctor.telephone}}</li>
+                        <li class="list-group-item">{{doctor.sexe}}</li>
+                    </ul>
+                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}

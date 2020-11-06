@@ -1,0 +1,75 @@
+{% extends 'diagnostic/base.html' %}
+
+{% block content %}
+<!-- ======= Breadcrumbs Section ======= -->
+    <section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>
+          {% if doctor %}
+          Dr {{request.user.first_name}} {{request.user.last_name}}
+          {% else %}
+          M. {{request.user.first_name}} {{request.user.last_name}}
+          {% endif %}
+          </h2>
+          <ol>
+            <li><a href="#">Home</a></li>
+            <li></li>
+          </ol>
+        </div>
+
+      </div>
+</section><!-- End Breadcrumbs Section -->
+{% if doctor %}
+<table class="table">
+<thead class="thead-dark">
+    <tr>
+      <th scope="col">N°</th>
+      <th scope="col">Prénom</th>
+      <th scope="col">Nom</th>
+      <th scope="col">Age</th>
+      <th scope="col">Sex</th>
+      <th scope="col">cp</th>
+      <th scope="col">trestbps</th>
+      <th scope="col">chol</th>
+      <th scope="col">fbs</th>
+      <th scope="col">restecg</th>
+      <th scope="col">thalach</th>
+      <th scope="col">exang</th>
+      <th scope="col">oldpeak</th>
+      <th scope="col">slope</th>
+      <th scope="col">ca</th>
+      <th scope="col">thal</th>
+      <th scope="col">target</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for ligne in dataset %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{ligne.firstName}}</td>
+      <td>{{ligne.lastName}}</td>
+      <td>{{ligne.age}}</td>
+      <td>{{ligne.sex}}</td>
+      <td>{{ligne.cp}}</td>
+      <td>{{ligne.trestbps}}</td>
+      <td>{{ligne.chol}}</td>
+      <td>{{ligne.fbs}}</td>
+      <td>{{ligne.restecg}}</td>
+      <td>{{ligne.thalach}}</td>
+      <td>{{ligne.exang}}</td>
+      <td>{{ligne.oldpeak}}</td>
+      <td>{{ligne.slope}}</td>
+      <td>{{ligne.ca}}</td>
+      <td>{{ligne.thal}}</td>
+      <td>{{ligne.target}}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% else %}
+
+{% endif %}
+{% endblock content %}
+
